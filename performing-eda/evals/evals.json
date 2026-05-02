@@ -1,0 +1,122 @@
+{
+  "skill_name": "performing-eda",
+  "evals": [
+    {
+      "id": 1,
+      "eval_name": "basic-eda-request",
+      "prompt": "Can you run an EDA on data/fuel_sales_dummy_data.csv? The target column is fuel_volume_sales.",
+      "expected_output": "summary.txt, summary.json, anomalies.json, yearly bar chart PNG, spend channel line chart PNGs, agent_report.md with data quality and YoY observations",
+      "files": ["data/fuel_sales_dummy_data.csv"],
+      "assertions": [
+        {
+          "id": "summary-txt-exists",
+          "text": "summary.txt is present in the outputs directory",
+          "check": "file_exists"
+        },
+        {
+          "id": "summary-json-exists",
+          "text": "summary.json is present in the outputs directory",
+          "check": "file_exists"
+        },
+        {
+          "id": "anomalies-json-exists",
+          "text": "anomalies.json is present in the outputs directory",
+          "check": "file_exists"
+        },
+        {
+          "id": "yearly-bar-chart-exists",
+          "text": "A yearly aggregation bar chart PNG for fuel_volume_sales is present",
+          "check": "file_exists"
+        },
+        {
+          "id": "spend-channel-plots-exist",
+          "text": "At least one spend channel line chart PNG is present (e.g. linechart_tv_spends_vs_fuel_volume_sales.png)",
+          "check": "file_exists"
+        },
+        {
+          "id": "report-has-data-quality",
+          "text": "agent_report.md discusses data quality (nulls, anomalies, or data issues)",
+          "check": "content"
+        },
+        {
+          "id": "report-has-yoy",
+          "text": "agent_report.md mentions year-over-year trend or yearly growth",
+          "check": "content"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "eval_name": "casual-overview-request",
+      "prompt": "I have a marketing dataset at data/fuel_sales_dummy_data.csv. Give me an overview — what does the data look like, any quality issues, and which spend channels seem most correlated with sales?",
+      "expected_output": "summary.txt, all channel spend plots, agent_report.md identifying which channels correlate most with fuel_volume_sales",
+      "files": ["data/fuel_sales_dummy_data.csv"],
+      "assertions": [
+        {
+          "id": "summary-txt-exists",
+          "text": "summary.txt is present in the outputs directory",
+          "check": "file_exists"
+        },
+        {
+          "id": "multiple-channel-plots",
+          "text": "At least 2 spend channel line chart PNGs are present (tv, facebook, reddit, or vod)",
+          "check": "file_exists"
+        },
+        {
+          "id": "report-identifies-correlations",
+          "text": "agent_report.md identifies which spend channels are most correlated with sales (names specific channels)",
+          "check": "content"
+        },
+        {
+          "id": "report-flags-quality-issues",
+          "text": "agent_report.md mentions data quality, missing values, or anomaly findings",
+          "check": "content"
+        },
+        {
+          "id": "all-4-channel-plots",
+          "text": "All 4 channel spend plots are present (tv, facebook, reddit, vod)",
+          "check": "file_exists"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "eval_name": "macro-yoy-request",
+      "prompt": "Look at data/fuel_sales_dummy_data.csv — I want to understand the year-over-year trend in fuel_volume_sales and how the macro factors like inflation and rainfall relate to it. The date column is date.",
+      "expected_output": "yearly bar chart, macro factor line charts (inflation, rainfall_mm, weather_avg_temp), agent_report.md with YoY trend numbers and macro correlations",
+      "files": ["data/fuel_sales_dummy_data.csv"],
+      "assertions": [
+        {
+          "id": "yearly-bar-chart-exists",
+          "text": "A yearly aggregation bar chart PNG for fuel_volume_sales is present",
+          "check": "file_exists"
+        },
+        {
+          "id": "inflation-plot-exists",
+          "text": "A line chart for inflation vs fuel_volume_sales is present",
+          "check": "file_exists"
+        },
+        {
+          "id": "rainfall-plot-exists",
+          "text": "A line chart for rainfall_mm vs fuel_volume_sales is present",
+          "check": "file_exists"
+        },
+        {
+          "id": "report-has-yoy-numbers",
+          "text": "agent_report.md quantifies YoY trend (mentions specific years or growth figures)",
+          "check": "content"
+        },
+        {
+          "id": "report-has-macro-analysis",
+          "text": "agent_report.md discusses relationship between macro factors (inflation, rainfall, or temperature) and sales",
+          "check": "content"
+        },
+        {
+          "id": "all-3-macro-plots",
+          "text": "All 3 macro factor plots are present (inflation, rainfall_mm, weather_avg_temp)",
+          "check": "file_exists"
+        }
+      ]
+    }
+  ]
+}
